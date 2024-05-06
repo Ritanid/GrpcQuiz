@@ -35,8 +35,17 @@ Now you can override your defined service operations.
 
 ## IntelliJ Setup
 
-**N.B.** In case the generated classes are not recognized by IntelliJ, you have to change the module settings
-by marking the `target/generated_sources` as **Sources** (in blue):
+**N.B.** The *protobuf compiler* generates .java source files but stores them in the `target` folder. 
+In order for the compiler and for IntelliJ to find them as sources in the "wrong" directory, 
+the folders containing the generated sources need to marked as *Sources Root* directories.
 
-![](module_settings.png)
+In order to do this there are two possibilities:
+
+1. Right mouse-click on each of the folders `target/generated-sources/protobuf/grpc-java` and `.../java` and choose *Mark Directory As > Sources Root*: 
+   ![](mark_directory_as.png) 
+2. Open the *Module Settings* Dialog and mark the directories accordingly: 
+   ![](module_settings.png)
+
+This can only be done once you have defined your message data types and your service methods in the `.proto` file!
+
 

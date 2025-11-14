@@ -41,8 +41,8 @@ the folders containing the generated sources need to marked as *Sources Root* di
 
 In order to do this there are two possibilities:
 
-1. Right mouse-click on each of the folders `target/generated-sources/protobuf/grpc-java` and `.../java` and choose *Mark Directory As > Sources Root*: 
-   ![](mark_directory_as.png) 
+1. Right mouse-click on both folders `target/generated-sources/protobuf/grpc-java` and `.../java` and choose *Mark Directory As > Generated Sources Root*: 
+   ![](mark_directory.png) 
 2. Open the *Module Settings* Dialog and mark the directories accordingly: 
    ![](module_settings.png)
 

@@ -1,4 +1,4 @@
-package de.othr.grpc;
+package de.othr.vs;
 
 import io.grpc.ManagedChannel;
 import io.grpc.ManagedChannelBuilder;

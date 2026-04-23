@@ -1,6 +1,5 @@
 package de.othr.vs;
 
-import de.othr.vs.grpc.Aaa;
 import io.grpc.Server;
 import io.grpc.ServerBuilder;
 import io.grpc.protobuf.services.ProtoReflectionService;

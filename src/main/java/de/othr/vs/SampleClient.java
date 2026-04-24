@@ -7,15 +7,15 @@ public class SampleClient {
 
     public static void main(String[] args) {
 
-        ManagedChannel channel = ManagedChannelBuilder
-                .forAddress(SampleServer.SAMPLE_GRPC_HOST,
-                        SampleServer.SAMPLE_GRPC_PORT)
-                .usePlaintext()
+        String grpcServerDomain = "localhost";
+        String target = grpcServerDomain + ":" + SampleServer.GRPC_SERVER_PORT;
+
+        ManagedChannel channel = Grpc.newChannelBuilder(target, InsecureChannelCredentials.create())
                 .build();
 
-        //SampleServiceGrpc.SampleServiceBlockingStub stub = SampleServiceGrpc.newBlockingStub(channel);
+        // Stub generieren
 
-        //Generate messages, use stub
-
+        // Message-Objekt erzeugen und Methodenaufruf über Stub
+        
     }
 }

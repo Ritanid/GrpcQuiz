@@ -14,18 +14,24 @@ public class SampleServer {
     public static void main(String[] args) throws IOException, InterruptedException {
 
         /*
-        Server server = ServerBuilder.forPort(SAMPLE_GRPC_PORT)
-                .addService(ProtoReflectionService.newInstance()) // For easier testing with clients like grpcui or grpcurl; remove for production
-                .addService(new MyServiceImpl())
-                .build();
+        ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor();
+        
+        Server server = Grpc.newServerBuilderForPort(GRPC_SERVER_PORT, InsecureServerCredentials.create())
+                .executor(executor)
+                .addService(new TestServiceImpl()) // TODO: Durch eigene Implementierung des Service ersetzen
+                .build()
+                .start();
 
         server.start();
 
         System.out.println("Server running...");
 
-        Runtime.getRuntime().addShutdownHook(new Thread(() -> server.shutdownNow()));
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            server.shutdownNow();
+            executor.shutdownNow();
+        }));
 
-        server.awaitTermination();
+        server.awaitTermination(); // blocking call, prevent main from ending
         */
     }
 }

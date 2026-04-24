@@ -8,8 +8,7 @@ import java.io.IOException;
 
 public class SampleServer {
 
-    public static final String SAMPLE_GRPC_HOST = "localhost";
-    public static final int    SAMPLE_GRPC_PORT = 1234;
+    public static final int GRPC_SERVER_PORT = 1234;
 
     public static void main(String[] args) throws IOException, InterruptedException {
 

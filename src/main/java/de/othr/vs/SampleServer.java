@@ -1,16 +1,18 @@
 package de.othr.vs;
 
+import io.grpc.Grpc;
+import io.grpc.InsecureServerCredentials;
 import io.grpc.Server;
-import io.grpc.ServerBuilder;
-import io.grpc.protobuf.services.ProtoReflectionService;
 
 import java.io.IOException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class SampleServer {
 
     public static final int GRPC_SERVER_PORT = 1234;
 
-    public static void main(String[] args) throws IOException, InterruptedException {
+    static void main() throws IOException, InterruptedException {
 
         /*
         ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor();
@@ -20,8 +22,6 @@ public class SampleServer {
                 .addService(new TestServiceImpl()) // TODO: Durch eigene Implementierung des Service ersetzen
                 .build()
                 .start();
-
-        server.start();
 
         System.out.println("Server running...");
 

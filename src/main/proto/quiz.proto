@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package de.othr.vs.proto;
+
+option java_multiple_files = true;
+
+service QuizService {
+  rpc play(stream ClientMessage) returns (stream ServerMessage);
+}
+
+enum ClientCommand {
+  UNSPECIFIED = 0;
+  JOIN = 1;
+  BUZZ = 2;
+  ANSWER = 3;
+  SCORES = 4;
+  QUIT = 5;
+}
+
+message ClientMessage {
+  ClientCommand command = 1;
+  string player = 2;
+  string payload = 3;
+}
+
+message ServerMessage {
+  string text = 1;
+}
